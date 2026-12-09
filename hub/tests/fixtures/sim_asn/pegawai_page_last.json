@@ -1,0 +1,57 @@
+{
+  "current_page": 2,
+  "data": [
+    {
+      "id": "5500bb74-4924-40f2-b8e5-e6cbdbee4f99",
+      "jenis": "pppk",
+      "nip": "199001010000000002",
+      "nip_lama": null,
+      "pns_id": "MASKEDPNSID000000000000000000002",
+      "nama": "Siti Rahma",
+      "nama_lengkap": "Siti Rahma, S.Kom.",
+      "gelar_depan": null,
+      "gelar_belakang": "S.Kom.",
+      "jenis_kelamin": "perempuan",
+      "tempat_lahir": "Karawang",
+      "tanggal_lahir": "1990-01-01",
+      "agama": "islam",
+      "status": "active",
+      "tanggal_mulai_bekerja": "2023-03-01",
+      "tanggal_selesai_bekerja": "2028-02-28",
+      "tanggal_pensiun": null,
+      "masa_kerja": 3,
+      "skpd": {
+        "id": 12,
+        "nama": "Badan Kepegawaian dan Pengembangan Sumber Daya Manusia",
+        "singkatan": "BKPSDM",
+        "jenis": "badan",
+        "logo": "https://api.sim-asn.bkpsdm.karawangkab.go.id/storage/logo/bkpsdm.png"
+      },
+      "unit_kerja": {
+        "id": 1201,
+        "nama": "Bidang Pengembangan Kompetensi Aparatur"
+      },
+      "custom_fields": null,
+      "photo": null,
+      "video_url": null,
+      "usia": 36,
+      "panggilan": "Siti"
+    }
+  ],
+  "first_page_url": "/?page=1",
+  "from": 4,
+  "last_page": 2,
+  "last_page_url": "/?page=2",
+  "links": [
+    { "url": "/?page=1", "label": "&laquo; Previous", "active": false },
+    { "url": "/?page=1", "label": "1", "active": false },
+    { "url": "/?page=2", "label": "2", "active": true },
+    { "url": null, "label": "Next &raquo;", "active": false }
+  ],
+  "next_page_url": null,
+  "path": "/",
+  "per_page": 3,
+  "prev_page_url": "/?page=1",
+  "to": 4,
+  "total": 20247
+}
