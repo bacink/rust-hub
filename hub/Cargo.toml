@@ -1,0 +1,19 @@
+[package]
+name = "hub"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "BKPSDM HUB — central integration platform"
+publish = false
+
+[dependencies]
+# Pin persis: 0.x boleh berubah antar rilis. Lihat docs/04 Bagian C.
+laravel-rust = { version = "=0.3.0", features = ["database-postgres"] }
+serde_json = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
