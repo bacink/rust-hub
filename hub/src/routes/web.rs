@@ -1,11 +1,15 @@
-//! Portal web HUB (Inertia). Implementasi layar menyusul di T16/T21 (Bagian K).
+//! Portal web HUB (Inertia + Svelte 5).
 
 use laravel::routing::Router;
 
-async fn index() -> &'static str {
-    "BKPSDM HUB — portal belum diaktifkan (T01)"
-}
+use crate::http::handlers::portal::landing;
 
 pub fn routes(route: &mut Router) {
-    route.get("/", index);
+    route.get("/", landing::index);
+    route.post("/cek-status", landing::check_status);
+    route.get("/integrasi", landing::integrations);
+    route.get("/aplikasi", landing::applications);
+    route.get("/masuk", landing::login);
+    route.post("/theme/{mode}", landing::set_theme);
+    route.fallback(async || laravel::abort(404));
 }

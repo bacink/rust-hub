@@ -5,4 +5,5 @@
 /storage/*.sqlite
 /node_modules
 /public/build
+/public/hot
 .DS_Store

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id"{% if page.props.ui_kit %} {{ page.props.ui_kit.theme.html_attrs | safe }}{% else %} data-theme="light" data-theme-pref="system"{% endif %}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement;
+        var p = d.getAttribute('data-theme-pref');
+        if (p !== 'light' && p !== 'dark' && p !== 'system') {
+          p = localStorage.getItem('bkpsdm-theme');
+          if (p !== 'light' && p !== 'dark' && p !== 'system') p = 'system';
+        }
+        var r = p === 'system'
+          ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          : p;
+        d.setAttribute('data-theme', r);
+        if (!d.getAttribute('data-theme-pref')) d.setAttribute('data-theme-pref', p);
+      } catch (e) {}
+    })();
+  </script>
+  {{ vite("resources/js/app.ts") }}
+  {{ inertia_head }}
+</head>
+<body>
+  {{ inertia }}
+</body>
+</html>

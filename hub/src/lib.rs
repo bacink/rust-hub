@@ -6,20 +6,42 @@
 
 pub mod actions;
 pub mod crypto;
+pub mod http;
 pub mod integrations;
 pub mod jobs;
 pub mod models;
 pub mod routes;
 pub mod security;
+pub mod seeders;
 pub mod sync;
 
 use std::process::ExitCode;
 
+use laravel::foundation::ApplicationBuilder;
 use laravel::prelude::*;
 
-/// Bangun dan jalankan aplikasi HUB.
-pub fn run() -> ExitCode {
+laravel::db::migrations!(pub fn migrations = "database/migrations");
+
+/// Konfigurasi builder aplikasi HUB agar dipakai bersama oleh binary dan integration test.
+pub fn configure() -> ApplicationBuilder {
     Application::configure()
+        .with_migrations(migrations())
+        .with_seeders(|seeders, _| {
+            seeders.discover(env!("CARGO_CRATE_NAME"));
+        })
+        .with_services(|services| {
+            services.instance(integrations::default_registry());
+        })
+        .with_middleware(|middleware, _| {
+            middleware.web(|web| {
+                web.append(laravel::inertia::middleware(
+                    http::middleware::HandleInertiaRequests,
+                ));
+            });
+        })
+        .with_commands(|commands, _| {
+            routes::console::register(commands);
+        })
         .with_routing(|routing, _| {
             routing
                 .web(routes::web::routes)
@@ -27,5 +49,9 @@ pub fn run() -> ExitCode {
                 .api_prefix("/api/v1")
                 .health("/up");
         })
-        .run()
+}
+
+/// Bangun dan jalankan aplikasi HUB.
+pub fn run() -> ExitCode {
+    configure().run()
 }
